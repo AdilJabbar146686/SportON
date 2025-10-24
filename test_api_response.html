@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test API Response</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+        }
+
+        .error {
+            background-color: #f8d7da;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>API Response Test</h1>
+
+    <div class="test">
+        <h3>Test 1: Basic Connection</h3>
+        <button onclick="testConnection()">Test Connection</button>
+        <div id="connectionResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 2: Profile Update (Text Only)</h3>
+        <button onclick="testProfileUpdate()">Test Profile Update</button>
+        <div id="profileResult"></div>
+    </div>
+
+    <script>
+        function showResult(elementId, success, message, data = null) {
+            const element = document.getElementById(elementId);
+            element.className = 'test ' + (success ? 'success' : 'error');
+            element.innerHTML = '<strong>' + (success ? '✅ SUCCESS' : '❌ ERROR') + ':</strong> ' + message;
+            if (data) {
+                element.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            }
+        }
+
+        async function testConnection() {
+            try {
+                const response = await fetch('http://localhost/mobile_api.php?action=test_connection');
+                const text = await response.text();
+                console.log('Raw response:', text);
+
+                // Check if response contains HTML
+                if (text.includes('<br>') || text.includes('<html>') || text.includes('<!DOCTYPE')) {
+                    showResult('connectionResult', false, 'Response contains HTML instead of JSON: ' + text.substring(0, 100));
+                    return;
+                }
+
+                const data = JSON.parse(text);
+                showResult('connectionResult', response.ok,
+                    response.ok ? 'Connection working - Clean JSON response' : 'Connection failed', data);
+            } catch (error) {
+                showResult('connectionResult', false, 'Error: ' + error.message);
+            }
+        }
+
+        async function testProfileUpdate() {
+            try {
+                const formData = new FormData();
+                formData.append('user_id', '1');
+                formData.append('user_name', 'Test User');
+                formData.append('user_location', 'Test City');
+                formData.append('user_about', 'Test about me');
+
+                const response = await fetch('http://localhost/mobile_api.php?action=update_user', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                console.log('Raw response:', text);
+
+                // Check if response contains HTML
+                if (text.includes('<br>') || text.includes('<html>') || text.includes('<!DOCTYPE')) {
+                    showResult('profileResult', false, 'Response contains HTML instead of JSON: ' + text.substring(0, 100));
+                    return;
+                }
+
+                const data = JSON.parse(text);
+                showResult('profileResult', data.responseCode == 1,
+                    data.responseCode == 1 ? 'Profile update working - Clean JSON response' : 'Profile update failed', data);
+            } catch (error) {
+                showResult('profileResult', false, 'Error: ' + error.message);
+            }
+        }
+
+        // Auto-test on page load
+        window.onload = function () {
+            testConnection();
+        };
+    </script>
+</body>
+
+</html>

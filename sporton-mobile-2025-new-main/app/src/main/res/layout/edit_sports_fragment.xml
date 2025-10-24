@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:background="#E6E6E6"
+    android:layout_height="match_parent">
+
+
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_alignParentTop="true"
+        android:gravity="center"
+        android:layout_margin="10dp"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/user_name"
+            android:layout_width="match_parent"
+            android:textSize="18sp"
+            android:padding="3dp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tag_line"
+            android:layout_width="match_parent"
+            android:layout_below="@+id/user_name"
+            android:gravity="center"
+            android:textSize="16sp"
+            android:text="@string/turn_on_sports"
+            android:layout_height="wrap_content" />
+
+    </RelativeLayout>
+
+    <GridView
+        android:id="@+id/category_gird"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:choiceMode="multipleChoice"
+        android:layout_gravity="center"
+        android:layout_below="@+id/header"
+        android:layout_above="@+id/footer"
+        android:gravity="center"
+        android:padding="6dp"
+        android:verticalSpacing="6dp"
+        android:horizontalSpacing="6dp"
+        android:numColumns="4">
+
+    </GridView>
+
+    <LinearLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@android:color/holo_green_dark" />
+        <Button
+            android:id="@+id/btn_next"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="end|center"
+            android:paddingLeft="20dp"
+            android:background="@null"
+            android:paddingRight="20dp"
+            android:textSize="@dimen/bottom_view_font_size"
+            android:textStyle="bold"
+            android:textColor="@color/appcolor"
+            android:text="@string/next" />
+    </LinearLayout>
+
+
+</RelativeLayout>

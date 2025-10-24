@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:card_view="http://schemas.android.com/apk/res-auto"
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+card_view:contentPadding="0dp"
+card_view:cardUseCompatPadding="true"
+android:layout_gravity="center"
+card_view:cardCornerRadius="2dp">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:orientation="horizontal"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:layout_height="wrap_content"
+    android:id ="@+id/lycontiner">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/user_image"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:layout_margin="5dp"
+        android:src="@mipmap/user_placeholder"
+        app:civ_border_width="2dp"
+        app:civ_border_color="@android:color/darker_gray"/>
+
+    <TextView
+        android:id="@+id/notification"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="5dp"
+        android:textSize="16sp"
+        android:layout_marginStart="15dp"
+        android:layout_marginLeft="15dp"
+        android:singleLine="false"
+        android:minWidth="300dp"
+        android:maxWidth="320dp"/>
+
+</LinearLayout>
+</androidx.cardview.widget.CardView>

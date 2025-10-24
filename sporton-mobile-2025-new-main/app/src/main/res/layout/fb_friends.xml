@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:padding="10dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:layout_marginTop="20dp"
+        android:layout_height="wrap_content"
+        android:textSize="14sp"
+        android:text="Wooohh, now you can invite your facebook friends to join SPORTON\n\nClick the button below to send invite ."/>
+
+    <Button
+        android:id="@+id/invites"
+        android:layout_width="match_parent"
+        android:layout_margin="15dp"
+        android:background="@drawable/share_btn_bg"
+        android:layout_marginTop="50dp"
+        android:textColor="@color/appcolor"
+        android:textSize="16sp"
+        android:layout_height="45dp"
+        android:text="INVITE YOUR FRIENDS"/>
+
+</LinearLayout>

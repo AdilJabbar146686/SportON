@@ -1,0 +1,126 @@
+================================================================================
+                    ⚠️ BEFORE GOING TO PRODUCTION ⚠️
+================================================================================
+
+CRITICAL: The following code has been TEMPORARILY COMMENTED OUT for testing.
+You MUST uncomment it before deploying to production!
+
+================================================================================
+                        FILES TO UPDATE
+================================================================================
+
+1. EventListingScreen_Activity.java (line ~410-420)
+2. EventListAdapter.java (lines ~126, ~154, ~176)
+3. CreateEventScreen_Activity.java (line ~450-455)
+
+================================================================================
+                        WHAT TO UNCOMMENT
+================================================================================
+
+ALL FILES: Search for "// TEMPORARY: Disabled for testing"
+
+These sections check if user's email is verified before allowing:
+- Creating events
+- Viewing event details
+- Saving/liking events
+- Sharing events
+- Date/time validation
+
+FIND THIS CODE (Currently Commented):
+
+        if (isLoginUser()) {
+            // TEMPORARY: Commented out for testing - uncomment for production
+            // if (isActivedUser()) {
+                Intent i = new Intent(event_list_ctx, CreateEventScreen_Activity.class);
+                startActivity(i);
+            // } else {
+            //     Toast.makeText(event_list_ctx, event_list_ctx.getString(R.string.error_message_not_active_user),
+            //             Toast.LENGTH_SHORT).show();
+            // }
+        }
+
+UNCOMMENT TO THIS:
+
+        if (isLoginUser()) {
+            if (isActivedUser()) {
+                Intent i = new Intent(event_list_ctx, CreateEventScreen_Activity.class);
+                startActivity(i);
+            } else {
+                Toast.makeText(event_list_ctx, event_list_ctx.getString(R.string.error_message_not_active_user),
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
+
+================================================================================
+                        WHY THIS IS IMPORTANT
+================================================================================
+
+The commented code checks if user's email is verified before allowing them to:
+- Create events
+- Certain other actions
+
+For TESTING: We disabled it so you can test without email verification
+
+For PRODUCTION: Users MUST verify their email to prevent spam/fake accounts
+
+================================================================================
+                        WHEN TO UNCOMMENT
+================================================================================
+
+Uncomment BEFORE:
+- Submitting to client for review
+- Deploying to production server
+- Publishing to Google Play Store
+- Any live/public release
+
+Keep Commented FOR:
+- Local testing
+- Development
+- Debugging
+- Internal testing
+
+================================================================================
+                        HOW TO UNCOMMENT
+================================================================================
+
+1. Open: EventListingScreen_Activity.java
+2. Go to line ~410-420
+3. Find: "// TEMPORARY: Commented out for testing"
+4. Remove the "//" from:
+   - // if (isActivedUser()) {
+   - // } else {
+   - //     Toast.makeText(...)
+   - // }
+5. Save file
+6. Rebuild app
+7. Done!
+
+================================================================================
+                        CHECKLIST BEFORE PRODUCTION
+================================================================================
+
+Before going live, make sure to:
+
+[ ] Uncomment account verification check (this file)
+[ ] Change BASE_VPS_URL to production server
+[ ] Update database credentials (secure password)
+[ ] Use HTTPS (not HTTP)
+[ ] Enable email sending for verification
+[ ] Test verification email flow
+[ ] Add rate limiting
+[ ] Review security settings
+
+================================================================================
+                        CURRENT STATUS
+================================================================================
+
+Status: COMMENTED OUT (For Testing)
+Safe for: Local Development Only
+NOT SAFE for: Production/Live Release
+
+================================================================================
+
+REMINDER: Don't forget to uncomment before production! ⚠️
+
+================================================================================
+

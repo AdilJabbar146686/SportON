@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.activity.OtherUserProfile_Activity">
+
+        <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            android:background="?attr/colorPrimary">
+
+            <ImageButton
+                android:id="@+id/back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/app_name"
+                android:layout_marginStart="5dp"
+                android:layout_marginLeft="5dp"
+                android:scaleType="centerInside"
+                android:background="@mipmap/back_arrow" />
+
+            <TextView
+                android:id="@+id/set_user_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAllCaps="false"
+                android:layout_marginLeft="20dp"
+                android:layout_marginStart="20dp"
+                android:textColor="@color/text_color_toolbar"
+                android:textSize="18sp"/>
+        </androidx.appcompat.widget.Toolbar>
+
+        <RelativeLayout
+            android:id="@+id/other_profile_header"
+            android:layout_below="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:background="@mipmap/image_createevent"
+            android:layout_height="190dp">
+
+            <ImageView
+                android:id="@+id/other_user_image"
+                android:layout_width="match_parent"
+                android:scaleType="fitCenter"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:orientation="horizontal"
+                android:background="#A6000000"
+                android:gravity="start|center"
+                android:weightSum="2"
+                android:layout_alignParentBottom="true">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="0.1"/>
+
+                <Button
+                    android:id="@+id/btn_add_friend"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:theme="@style/ColoredButton"
+                    android:layout_weight="0.8"
+                    android:textSize="@dimen/profile_page_button_font_size"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:text="@string/add_friend"/>
+
+                <Button
+                    android:id="@+id/btn_remove_friend"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:theme="@style/ColoredButton"
+                    android:layout_weight="0.8"
+                    android:textSize="@dimen/profile_page_button_font_size"
+                    android:visibility="gone"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:text="@string/remove_friend"/>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="0.1"/>
+
+                <LinearLayout
+                    android:id = "@+id/ratingbarbolder"
+                    android:layout_width="0dp"
+                    android:layout_height="35dp"
+                    android:orientation="horizontal"
+                    android:background="@drawable/rating_bg"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_weight="0.9">
+
+                    <LinearLayout
+                        android:layout_width="120dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+                    <RatingBar
+                        android:id="@+id/ratingBar"
+                        android:layout_width="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical"
+                        android:layout_height="wrap_content"
+                        style="@style/foodRatingBar"
+                        android:isIndicator="true"
+                        android:numStars="5"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:id = "@+id/ratbingBarLine"
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginStart="5dp"
+                        android:background="@color/appcolor"/>
+
+                    <Button
+                        android:id="@+id/button_rate"
+                        android:layout_width="25dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:textSize="20sp"
+                        android:textColor="@android:color/holo_green_dark"
+                        android:background="@null"
+                        android:text="@string/btn_plus"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="0.1"/>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+        <View
+            android:id="@+id/view"
+            android:layout_below="@+id/other_profile_header"
+            android:layout_width="match_parent"
+            android:layout_height="1pt"
+            android:background="@android:color/holo_green_light"/>
+    <TabHost
+        android:layout_below="@+id/view"
+        android:id="@android:id/tabhost"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        >
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            >
+            <TabWidget
+                android:id="@android:id/tabs"
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                />
+
+            <FrameLayout
+                android:id="@android:id/tabcontent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="0"/>
+
+            <androidx.viewpager.widget.ViewPager
+                android:id="@+id/viewpager"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+        </LinearLayout>
+    </TabHost>
+</RelativeLayout>

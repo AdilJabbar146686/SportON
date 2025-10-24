@@ -1,0 +1,3 @@
+// SportPlayCopy/settings.gradle
+rootProject.name = "SportPlayCopy"
+include ':app'

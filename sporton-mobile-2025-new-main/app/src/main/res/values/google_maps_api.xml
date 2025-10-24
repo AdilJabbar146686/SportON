@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    TODO: Add your Google Maps API key here
+    
+    To get one, follow the directions here:
+    https://developers.google.com/maps/documentation/android-sdk/get-api-key
+    
+    Once you have your key, paste it below to replace "YOUR_API_KEY_HERE"
+    -->
+    <string name="google_maps_key" translatable="false">AIzaSyBFaSKWZhKTOC7vZF6m5eUVkKr_lxN29nI</string>
+</resources>
+

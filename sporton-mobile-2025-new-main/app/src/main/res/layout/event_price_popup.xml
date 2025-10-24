@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:id="@+id/popup_element"
+    android:padding="15dp"
+
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginTop="50dp"
+        android:background="@android:color/darker_gray"
+        android:layout_height="wrap_content">
+
+        <EditText
+            android:id="@+id/enter_price"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:paddingLeft="10dp"
+            android:textColor="@android:color/black"
+            android:drawableLeft="@mipmap/doller_sign"
+            android:drawableStart="@mipmap/doller_sign"
+            android:layout_alignParentTop="true"
+            android:paddingRight="10dp"
+            android:hint="Enter Price"
+            android:textSize="18sp"
+            android:layout_margin="10dp"
+            android:inputType="number"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@+id/enter_price"
+            android:layout_margin="10dp"
+            android:weightSum="2">
+
+            <Button
+                android:id="@+id/submit_price"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:text="SUBMIT"
+                android:layout_width="0dp"
+                android:theme="@style/ColoredButton"
+                android:layout_weight="1"
+                android:layout_height="match_parent"/>
+
+            <Button
+                android:id="@+id/cancel"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:text="CANCEL"
+                android:layout_width="0dp"
+                android:theme="@style/ColoredButton"
+                android:layout_weight="1"
+                android:layout_height="match_parent"/>
+        </LinearLayout>
+        </RelativeLayout>
+
+</RelativeLayout>

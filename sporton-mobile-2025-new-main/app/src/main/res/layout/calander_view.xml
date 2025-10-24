@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:background="#FFFFFF"
+    android:id="@+id/popup_element"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/calender_title"
+            android:layout_width="match_parent"
+            android:background="@color/appcolor"
+            android:layout_centerInParent="true"
+            android:text="Select Event Date"
+            android:gravity="center"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:layout_alignParentTop="true"
+            android:layout_height="50dp" />
+
+        <com.squareup.timessquare.CalendarPickerView
+            android:layout_below="@+id/calender_title"
+            android:id="@+id/date_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            />
+
+    </RelativeLayout>
+
+
+</FrameLayout>

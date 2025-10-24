@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/attending" android:title="Attend" android:icon="@mipmap/cir"/>
+    <item android:id="@+id/waiting" android:title="Maybe" android:icon="@mipmap/cir"/>
+    <item android:id="@+id/not_attending" android:title="No" android:icon="@mipmap/cir"/>
+    <group android:id="@+id/helpgroup">
+        <item android:id="@+id/cancel" android:title="@android:string/cancel" android:icon="@mipmap/cir"/>
+    </group>
+</menu>

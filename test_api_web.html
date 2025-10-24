@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportON API Tester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            color: #666;
+            margin-top: 0;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+
+        .success {
+            border-left-color: #28a745;
+            background-color: #d4edda;
+        }
+
+        .error {
+            border-left-color: #dc3545;
+            background-color: #f8d7da;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left-color: #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 SportON API Tester</h1>
+
+        <div class="info">
+            <strong>📋 Instructions:</strong><br>
+            1. Click "Test Server Connection" first<br>
+            2. Try "Register New User" to create an account<br>
+            3. Use that account to test "Login"<br>
+            4. Check the results below each test
+        </div>
+
+        <!-- Server Connection Test -->
+        <div class="section">
+            <h2>🔗 Test Server Connection</h2>
+            <button onclick="testConnection()">Test Server Connection</button>
+            <div id="connectionResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Register Test -->
+        <div class="section">
+            <h2>📝 Register New User</h2>
+            <input type="text" id="regEmail" placeholder="Email" value="test@example.com">
+            <input type="text" id="regPassword" placeholder="Password" value="password123">
+            <input type="text" id="regName" placeholder="Full Name" value="Test User">
+            <input type="text" id="regDevice" placeholder="Device ID" value="web-test-001">
+            <br><br>
+            <button onclick="testRegister()">Register New User</button>
+            <div id="registerResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Login Test -->
+        <div class="section">
+            <h2>🔐 Login Test</h2>
+            <input type="text" id="loginEmail" placeholder="Email" value="test@example.com">
+            <input type="password" id="loginPassword" placeholder="Password" value="password123">
+            <input type="text" id="loginDevice" placeholder="Device ID" value="web-test-001">
+            <br><br>
+            <button onclick="testLogin()">Login</button>
+            <div id="loginResult" class="result" style="display: none;"></div>
+        </div>
+
+        <!-- Existing User Test -->
+        <div class="section">
+            <h2>👤 Test with Existing User</h2>
+            <p><strong>Database User:</strong> user@user.com</p>
+            <input type="text" id="existingEmail" placeholder="Email" value="user@user.com">
+            <input type="password" id="existingPassword" placeholder="Password">
+            <input type="text" id="existingDevice" placeholder="Device ID" value="web-test-002">
+            <br><br>
+            <button onclick="testExistingUser()">Login with Existing User</button>
+            <div id="existingResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://twoconnect.me/sporton/mobile/';
+
+        function showResult(elementId, message, isSuccess = null) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = message;
+            element.className = 'result';
+
+            if (isSuccess === true) {
+                element.className += ' success';
+            } else if (isSuccess === false) {
+                element.className += ' error';
+            }
+        }
+
+        async function testConnection() {
+            showResult('connectionResult', 'Testing server connection...');
+
+            try {
+                const response = await fetch(API_BASE + 'sports_categories', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (response.ok) {
+                    showResult('connectionResult', '✅ Server connection successful!\nServer is responding correctly.', true);
+                } else {
+                    showResult('connectionResult', `❌ Server responded with status: ${response.status}\nThis might be normal if the endpoint requires authentication.`, false);
+                }
+            } catch (error) {
+                showResult('connectionResult', `❌ Connection failed: ${error.message}\n\nThis could mean:\n- Server is down\n- Network issue\n- CORS blocking (normal for browser testing)`, false);
+            }
+        }
+
+        async function testRegister() {
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const name = document.getElementById('regName').value;
+            const deviceId = document.getElementById('regDevice').value;
+
+            showResult('registerResult', 'Registering user...');
+
+            const data = {
+                user_email: email,
+                user_password: password,
+                user_name: name,
+                device_id: deviceId
+            };
+
+            try {
+                const response = await fetch(API_BASE + 'register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.text();
+                showResult('registerResult', `Register Response (${response.status}):\n${result}`, response.ok);
+            } catch (error) {
+                showResult('registerResult', `❌ Register failed: ${error.message}`, false);
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const deviceId = document.getElementById('loginDevice').value;
+
+            showResult('loginResult', 'Logging in...');
+
+            const data = {
+                user_email: email,
+                user_password: password,
+                device_id: deviceId
+            };
+
+            try {
+                const response = await fetch(API_BASE + 'login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.text();
+                showResult('loginResult', `Login Response (${response.status}):\n${result}`, response.ok);
+            } catch (error) {
+                showResult('loginResult', `❌ Login failed: ${error.message}`, false);
+            }
+        }
+
+        async function testExistingUser() {
+            const email = document.getElementById('existingEmail').value;
+            const password = document.getElementById('existingPassword').value;
+            const deviceId = document.getElementById('existingDevice').value;
+
+            showResult('existingResult', 'Logging in with existing user...');
+
+            const data = {
+                user_email: email,
+                user_password: password,
+                device_id: deviceId
+            };
+
+            try {
+                const response = await fetch(API_BASE + 'login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.text();
+                showResult('existingResult', `Existing User Login (${response.status}):\n${result}`, response.ok);
+            } catch (error) {
+                showResult('existingResult', `❌ Login failed: ${error.message}`, false);
+            }
+        }
+    </script>
+</body>
+
+</html>

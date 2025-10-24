@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportON API Tester - Simple Version</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .section h2 {
+            color: #666;
+            margin-top: 0;
+        }
+
+        input,
+        button {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+
+        .success {
+            border-left-color: #28a745;
+            background-color: #d4edda;
+        }
+
+        .error {
+            border-left-color: #dc3545;
+            background-color: #f8d7da;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left-color: #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .manual-test {
+            background-color: #fff3cd;
+            border-left-color: #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 SportON API Tester</h1>
+
+        <div class="info">
+            <strong>📋 Browser CORS Issue Detected!</strong><br>
+            The browser is blocking direct API calls to the server. This is normal for security reasons.
+        </div>
+
+        <div class="manual-test">
+            <h3>🛠️ Manual Testing Instructions</h3>
+            <p><strong>Since browser testing is blocked, here's how to test manually:</strong></p>
+
+            <h4>Method 1: Use PowerShell/Command Line</h4>
+            <ol>
+                <li>Open PowerShell as Administrator</li>
+                <li>Copy and paste the commands below</li>
+            </ol>
+
+            <h4>Method 2: Use Postman (Recommended)</h4>
+            <ol>
+                <li>Download Postman (free): <a href="https://www.postman.com/downloads/"
+                        target="_blank">https://www.postman.com/downloads/</a></li>
+                <li>Use the API details below</li>
+            </ol>
+        </div>
+
+        <!-- API Details -->
+        <div class="section">
+            <h2>📡 API Endpoints</h2>
+            <p><strong>Server:</strong> http://twoconnect.me/sporton/mobile/</p>
+
+            <h3>🔐 Login API</h3>
+            <p><strong>URL:</strong> POST http://twoconnect.me/sporton/mobile/login</p>
+            <p><strong>Body (JSON):</strong></p>
+            <div class="result">
+                {
+                "user_email": "user@user.com",
+                "user_password": "your_password_here",
+                "device_id": "test-device-001"
+                }
+            </div>
+
+            <h3>📝 Register API</h3>
+            <p><strong>URL:</strong> POST http://twoconnect.me/sporton/mobile/register</p>
+            <p><strong>Body (JSON):</strong></p>
+            <div class="result">
+                {
+                "user_email": "test@example.com",
+                "user_password": "password123",
+                "user_name": "Test User",
+                "device_id": "test-device-001"
+                }
+            </div>
+        </div>
+
+        <!-- PowerShell Commands -->
+        <div class="section">
+            <h2>💻 PowerShell Test Commands</h2>
+            <p>Copy and paste these commands in PowerShell:</p>
+
+            <h3>Test Login:</h3>
+            <div class="result">
+                $body = '{"user_email":"user@user.com","user_password":"your_password","device_id":"test-001"}'
+                $response = Invoke-WebRequest -Uri "http://twoconnect.me/sporton/mobile/login" -Method POST -ContentType
+                "application/json" -Body $body
+                Write-Host "Response:" $response.Content
+            </div>
+
+            <h3>Test Register:</h3>
+            <div class="result">
+                $body = '{"user_email":"newuser@test.com","user_password":"password123","user_name":"New
+                User","device_id":"test-002"}'
+                $response = Invoke-WebRequest -Uri "http://twoconnect.me/sporton/mobile/register" -Method POST
+                -ContentType "application/json" -Body $body
+                Write-Host "Response:" $response.Content
+            </div>
+        </div>
+
+        <!-- Postman Instructions -->
+        <div class="section">
+            <h2>📮 Postman Setup</h2>
+            <ol>
+                <li><strong>Download Postman:</strong> <a href="https://www.postman.com/downloads/"
+                        target="_blank">https://www.postman.com/downloads/</a></li>
+                <li><strong>Create New Request:</strong> Click "New" → "HTTP Request"</li>
+                <li><strong>Set Method:</strong> Select "POST"</li>
+                <li><strong>Enter URL:</strong> http://twoconnect.me/sporton/mobile/login</li>
+                <li><strong>Set Headers:</strong> Content-Type: application/json</li>
+                <li><strong>Set Body:</strong> Raw → JSON → Paste the JSON from above</li>
+                <li><strong>Click Send:</strong> See the response</li>
+            </ol>
+        </div>
+
+        <!-- What to Look For -->
+        <div class="section">
+            <h2>✅ Expected Results</h2>
+
+            <h3>Successful Login Response:</h3>
+            <div class="result success">
+                {
+                "responseCode": 1,
+                "user": {
+                "user_id": "1",
+                "user_name": "user full name",
+                "user_email": "user@user.com",
+                ...
+                }
+                }
+            </div>
+
+            <h3>Successful Register Response:</h3>
+            <div class="result success">
+                {
+                "responseCode": 1,
+                "message": "User registered successfully",
+                "user": {
+                "user_id": "2",
+                "user_name": "Test User",
+                ...
+                }
+                }
+            </div>
+
+            <h3>Error Response:</h3>
+            <div class="result error">
+                {
+                "responseCode": 0,
+                "message": "Invalid Username or Password"
+                }
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>🎯 Summary:</strong><br>
+            The login and register APIs are fixed and ready to test. Use Postman or PowerShell to test them properly
+            since browsers block direct API calls for security.
+        </div>
+    </div>
+</body>
+
+</html>

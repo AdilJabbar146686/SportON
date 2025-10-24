@@ -1,0 +1,77 @@
+================================================================================
+              🗺️ GOOGLE MAPS API - QUICK SETUP (5 MINUTES)
+================================================================================
+
+✅ Google Maps version is NOW ACTIVE in your app!
+Just need to enable the API key...
+
+📋 YOUR INFO (copy these):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+API Key:  AIzaSyBFaSKWZhKTOC7vZF6m5eUVkKr_lxN29nI
+Package:  com.dev.sporton
+SHA-1:    3F:34:31:99:CE:A5:80:D4:A8:26:36:7D:81:B6:31:DC:56:EF:C4:AB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK STEPS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Go to Google Cloud Console
+👉 https://console.cloud.google.com/
+   - Sign in with Google account
+   - Create or select a project
+
+STEP 2: Enable Maps SDK for Android
+👉 https://console.cloud.google.com/marketplace/product/google/maps-android-backend.googleapis.com
+   - Click ENABLE button
+   - Wait 10-20 seconds
+
+STEP 3: Configure API Key
+👉 https://console.cloud.google.com/apis/credentials
+   - Find or create API key
+   - Click to edit it
+
+STEP 4: Set Restrictions
+   A. Application restrictions:
+      - Select: Android apps
+      - Add package: com.dev.sporton
+      - Add SHA-1: 3F:34:31:99:CE:A5:80:D4:A8:26:36:7D:81:B6:31:DC:56:EF:C4:AB
+   
+   B. API restrictions:
+      - Select: Restrict key
+      - Check only: Maps SDK for Android
+   
+   C. Click SAVE
+
+STEP 5: Wait & Test
+   - Wait 2-5 minutes
+   - Close app
+   - Rebuild app
+   - Test map - should work!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💰 COST: FREE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 28,500 map loads/month FREE
+- $200 free credit
+- Perfect for testing!
+
+📖 DETAILED GUIDE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open this file in browser for step-by-step with screenshots:
+👉 ENABLE_GOOGLE_MAPS_EASY.html
+
+Or read full documentation:
+👉 SETUP_GOOGLE_MAPS_API_KEY.md
+
+🆘 NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Just tell me:
+- Which step are you stuck on?
+- What do you see on screen?
+- Any error messages?
+
+I'll help you through it!
+
+================================================================================
+

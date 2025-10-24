@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <TabHost
+        android:id="@android:id/tabhost"
+        android:layout_above="@+id/footer"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        >
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            >
+            <TabWidget
+                android:id="@android:id/tabs"
+                android:orientation="horizontal"
+                android:layout_width="fill_parent"
+                android:background="?attr/colorPrimary"
+                android:layout_height="wrap_content"
+                android:layout_weight="0"
+                />
+
+            <FrameLayout
+                android:id="@android:id/tabcontent"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="0"/>
+
+            <androidx.viewpager.widget.ViewPager
+                android:id="@+id/viewpager"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                />
+        </LinearLayout>
+    </TabHost>
+    <LinearLayout
+        android:id="@+id/footer"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@android:color/holo_green_dark" />
+        <Button
+            android:id="@+id/btn_finish_edit_profile"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="end|center"
+            android:paddingLeft="20dp"
+            android:background="@null"
+            android:paddingRight="20dp"
+            android:textSize="@dimen/bottom_view_font_size"
+            android:textStyle="bold"
+            android:textColor="@color/appcolor"
+            android:text="@string/finish" />
+    </LinearLayout>
+</RelativeLayout>

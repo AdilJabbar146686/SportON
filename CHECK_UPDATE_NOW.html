@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Check Profile Update</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+            max-height: 400px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Check Profile Update Status</h1>
+
+    <div class="section">
+        <h3>Step 1: Check Debug Log</h3>
+        <button onclick="checkLog()">View Debug Log</button>
+        <div id="logResult"></div>
+    </div>
+
+    <div class="section">
+        <h3>Step 2: Test Update (Text Only)</h3>
+        <p>Enter your user ID: <input type="number" id="userId" value="1"></p>
+        <p>Name: <input type="text" id="name" value="Test User"></p>
+        <p>Location: <input type="text" id="location" value="Test City"></p>
+        <button onclick="testUpdate()">Test Update</button>
+        <div id="updateResult"></div>
+    </div>
+
+    <div class="section">
+        <h3>Step 3: Check Database</h3>
+        <button onclick="window.open('http://localhost/view_database.php', '_blank')">Open Database Viewer</button>
+    </div>
+
+    <script>
+        async function checkLog() {
+            try {
+                const response = await fetch('http://localhost/update_debug.log');
+                const text = await response.text();
+                document.getElementById('logResult').innerHTML = '<pre>' + text + '</pre>';
+            } catch (error) {
+                document.getElementById('logResult').innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+
+        async function testUpdate() {
+            const userId = document.getElementById('userId').value;
+            const name = document.getElementById('name').value;
+            const location = document.getElementById('location').value;
+
+            if (!userId) {
+                document.getElementById('updateResult').innerHTML = '<p style="color: red;">Please enter user ID</p>';
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('user_id', userId);
+                formData.append('user_name', name);
+                formData.append('user_location', location);
+                formData.append('user_about', 'Test about me');
+                formData.append('user_dob', '1990-01-01');
+
+                const response = await fetch('http://localhost/debug_update.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                console.log('Response:', text);
+
+                try {
+                    const data = JSON.parse(text);
+                    document.getElementById('updateResult').innerHTML =
+                        '<pre>' + JSON.stringify(data, null, 2) + '</pre>' +
+                        '<p><button onclick="checkLog()">View Debug Log</button></p>';
+                } catch (e) {
+                    document.getElementById('updateResult').innerHTML =
+                        '<p style="color: red;">Response is not JSON:</p><pre>' + text + '</pre>';
+                }
+            } catch (error) {
+                document.getElementById('updateResult').innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+
+</html>

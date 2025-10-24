@@ -1,0 +1,19 @@
+================================================================================
+                         START HERE - DO THIS ONCE
+================================================================================
+
+STEP 1: Right-click this file and "Run as Administrator":
+        SETUP_AUTO_START.bat
+
+STEP 2: Done! Now just run your Android app in Android Studio.
+
+================================================================================
+
+That's it! Everything is now automatic.
+
+The app will work locally with no internet, no configuration, and no setup.
+
+Just open Android Studio and run the app on emulator!
+
+================================================================================
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quick Connection Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .test {
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+        }
+
+        .error {
+            background-color: #f8d7da;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Quick Connection Test for Android Emulator</h1>
+
+    <div class="test">
+        <h3>Test 1: Basic Connection</h3>
+        <button onclick="testBasic()">Test Basic Connection</button>
+        <div id="basicResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 2: Mobile API Connection</h3>
+        <button onclick="testMobileAPI()">Test Mobile API</button>
+        <div id="mobileResult"></div>
+    </div>
+
+    <div class="test">
+        <h3>Test 3: Registration Test</h3>
+        <button onclick="testRegistration()">Test Registration</button>
+        <div id="regResult"></div>
+    </div>
+
+    <script>
+        function showResult(elementId, success, message, data = null) {
+            const element = document.getElementById(elementId);
+            element.className = success ? 'success' : 'error';
+            element.innerHTML = '<strong>' + (success ? '✓ SUCCESS' : '✗ ERROR') + ':</strong> ' + message;
+            if (data) {
+                element.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            }
+        }
+
+        async function testBasic() {
+            try {
+                const response = await fetch('http://localhost:8080/');
+                if (response.ok) {
+                    showResult('basicResult', true, 'Server is running on localhost:8080');
+                } else {
+                    showResult('basicResult', false, 'Server returned status: ' + response.status);
+                }
+            } catch (error) {
+                showResult('basicResult', false, 'Cannot connect to server: ' + error.message);
+            }
+        }
+
+        async function testMobileAPI() {
+            try {
+                const response = await fetch('http://localhost:8080/mobile/test_connection');
+                const data = await response.json();
+                showResult('mobileResult', response.ok,
+                    response.ok ? 'Mobile API is working' : 'Mobile API error', data);
+            } catch (error) {
+                showResult('mobileResult', false, 'Mobile API error: ' + error.message);
+            }
+        }
+
+        async function testRegistration() {
+            try {
+                const formData = new FormData();
+                formData.append('user_email', 'test@example.com');
+                formData.append('user_name', 'Test User');
+                formData.append('user_password', 'test123');
+
+                const response = await fetch('http://localhost:8080/mobile/register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('regResult', response.ok,
+                    response.ok ? 'Registration API working' : 'Registration failed', data);
+            } catch (error) {
+                showResult('regResult', false, 'Registration error: ' + error.message);
+            }
+        }
+
+        // Auto-test on page load
+        window.onload = function () {
+            testBasic();
+        };
+    </script>
+</body>
+
+</html>

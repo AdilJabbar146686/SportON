@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:background="#E6E6E6"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:background="#E6E6E6"
+        android:id="@+id/scroll_header"
+        android:layout_above="@+id/base"
+        android:layout_width="match_parent"
+        android:scrollbars="none"
+        android:fillViewport="true"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/main_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tag_line"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_centerInParent="true"
+                android:layout_margin="20dp"
+                android:text="@string/tell"
+                android:textColor="@android:color/black"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+
+            <RelativeLayout
+                android:id="@+id/image_set"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_below="@+id/tag_line"
+                android:layout_marginEnd="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:layout_marginStart="10dp">
+
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profile_image"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginLeft="15dp"
+                    android:src="@mipmap/user_placeholder"
+                    app:civ_border_color="@android:color/darker_gray"
+                    app:civ_border_width="2dp" />
+
+                <TextView
+                    android:id="@+id/picture_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="150dp"
+                    android:layout_marginLeft="150dp"
+                    android:text="@string/upload_image"
+                    android:textColor="@color/appcolor"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+
+            <EditText
+                android:id="@+id/ed_username"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@+id/image_set"
+                android:layout_centerInParent="true"
+                android:layout_gravity="start|center"
+                android:layout_margin="20dp"
+                android:textColor="@android:color/black"
+                android:hint="@string/name"
+                android:inputType="textCapSentences"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:theme="@style/edit"
+                android:nextFocusDown="@+id/ed_user_bornon"/>
+            <EditText
+                android:id="@+id/ed_user_bornon"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@+id/ed_username"
+                android:layout_centerInParent="true"
+                android:layout_gravity="start|center"
+                android:layout_marginEnd="20dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="-10dp"
+                android:layout_marginBottom="-10dp"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:layout_marginStart="20dp"
+                android:hint="@string/born_on"
+                android:inputType="datetime"
+                android:textColor="@android:color/black"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:theme="@style/edit" />
+            <TextView
+                android:id="@+id/tv_lasting_number"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="24dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="5dp"
+                android:textSize="14sp"
+                android:layout_below="@+id/ed_user_bornon"
+                android:text="@string/about_you_lasting" />
+            <EditText
+                android:id="@+id/ed_user_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lines="3"
+                android:minLines="1"
+                android:maxLines="3"
+                android:gravity="left|top"
+                android:inputType="textCapSentences"
+                android:scrollHorizontally="false"
+                android:imeOptions="actionNext"
+                android:nextFocusDown="@+id/ed_user_city"
+                android:layout_below="@+id/ed_user_bornon"
+                android:layout_centerInParent="true"
+                android:layout_gravity="start|center"
+                android:layout_margin="20dp"
+                android:maxLength="100"
+                android:textColor="@android:color/black"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:theme="@style/edit" />
+
+            <EditText
+                android:id="@+id/ed_user_city"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@+id/ed_user_about"
+                android:layout_centerInParent="true"
+                android:layout_gravity="start|center"
+                android:layout_marginEnd="20dp"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginTop="-10dp"
+                android:layout_marginStart="20dp"
+                android:hint="@string/enter_city"
+                android:inputType="textCapSentences"
+                android:textColor="@android:color/black"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp"
+                android:theme="@style/edit" />
+
+            <LinearLayout
+                android:id="@+id/select_gender"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_below="@+id/ed_user_city"
+                android:layout_margin="20dp"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+
+                <CheckBox
+                    android:id="@+id/male_check"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/male" />
+
+                <CheckBox
+                    android:id="@+id/female_check"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/female" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+    </ScrollView>
+    <LinearLayout
+        android:id="@+id/base"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical">
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="@color/appcolor" />
+        <Button
+            android:id="@+id/btn_next_ed_profile"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:gravity="end|center"
+            android:paddingLeft="20dp"
+            android:background="@null"
+            android:paddingRight="20dp"
+            android:textSize="@dimen/bottom_view_font_size"
+            android:textStyle="bold"
+            android:textColor="@color/appcolor"
+            android:text="@string/next" />
+    </LinearLayout>
+</RelativeLayout>

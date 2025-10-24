@@ -1,0 +1,116 @@
+# General
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# Build directories
+build/
+dist/
+out/
+target/
+
+# Android
+*.apk
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+.gradle/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Backend
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+
+# Database
+*.sql.gz
+*.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary test files - exclude from client delivery
+test_*.html
+test_*.php
+simple_test.html
+simple_server.js
+mock_server.js
+*_test.html
+quick_connection_test.html
+
+# Batch scripts for development
+*.bat
+!gradlew.bat
+
+# Documentation files (keep only essential ones)
+*_SUMMARY.md
+*_FIXED.md
+*_FIXES*.md
+*_ISSUES*.md
+*_ANALYSIS.md
+*_TESTING*.md
+*_INSTRUCTIONS.md
+*_GUIDE.md
+DIAGNOSE_*.md
+FIX_*.md
+HOW_TO_*.md
+QUICK_*.md
+READY_*.md
+START_*.txt
+ZERO_*.txt
+MESSAGE_TO_*.txt
+CLIENT_*.txt
+SUPER_*.md
+WIZARD_*.md
+SPLASH_SCREEN_*.md
+PROFILE_*.md
+MAP_*.md
+IMAGE_*.md
+GOOGLE_MAPS_*.md
+EVENT_*.md
+CRITICAL_*.md
+COMPLETE_*.md
+CATEGORY_*.md
+BUILD_*.md
+BASE64_*.md
+ANDROID_*.md
+ALL_*.md
+COMPREHENSIVE_*.md
+DEPLOYMENT_*.md
+FACEBOOK_*.md
+FINAL_*.md
+REGISTRATION_*.md
+SMTP_*.md
+SPORTS_*.md
+
+# Keep these important docs
+!README.md
+!API_CONFIGURATION.md
+!JAVA_CODEIGNITER_MYSQL_COMPATIBILITY.md
+
+# Uploads (user generated content - optional to exclude)
+uploads/
+!uploads/.gitkeep
+

@@ -1,0 +1,93 @@
+================================================================================
+                  🏃 SPORTON - ZERO CONFIGURATION SETUP
+================================================================================
+
+✅ FULLY AUTOMATIC - NO MANUAL CONFIGURATION NEEDED!
+
+Everything is set up to work automatically with local data only.
+No internet needed. No IP changes. Just works!
+
+================================================================================
+                          ONE-TIME SETUP
+================================================================================
+
+RUN THIS ONCE (Right-click → Run as Administrator):
+    SETUP_AUTO_START.bat
+
+This will:
+✅ Install XAMPP Apache service (runs automatically)
+✅ Install MySQL service (runs automatically)  
+✅ Start both services
+✅ Configure auto-start on Windows boot
+
+After this, you NEVER need to start anything manually again!
+
+================================================================================
+                          DAILY USAGE
+================================================================================
+
+JUST DO THIS:
+1. Open Android Studio
+2. Open project: sporton-mobile-2025-new-main
+3. Run on emulator
+4. That's it! Everything works automatically!
+
+No server to start. No configuration. No setup. Just run the app!
+
+================================================================================
+                          HOW IT WORKS
+================================================================================
+
+✅ XAMPP starts automatically when Windows boots
+✅ Apache runs on port 80 (standard web server port)
+✅ MySQL runs on port 3306 (standard database port)
+✅ Android app connects to: http://10.0.2.2/mobile_api.php
+✅ All data is LOCAL ONLY - no internet needed
+✅ Works even when traveling - no IP changes needed
+
+10.0.2.2 is a special address that ALWAYS points to your computer
+from the Android emulator. It never changes!
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+❌ App can't connect?
+   → Open XAMPP Control Panel
+   → Make sure Apache is green (running)
+   → Make sure MySQL is green (running)
+   → If not, click "Start" next to each
+
+❌ Port 80 already in use?
+   → Stop Skype or other programs using port 80
+   → Or change XAMPP Apache port in config
+
+❌ Services won't install?
+   → Right-click SETUP_AUTO_START.bat → Run as Administrator
+   → Make sure XAMPP is installed at C:\xampp\
+
+================================================================================
+                          FILES LOCATION
+================================================================================
+
+Backend API:    C:\xampp\htdocs\mobile_api.php
+Database:       sporton (MySQL)
+Android Project: D:\sporton-project\sporton-mobile-2025-new-main
+
+================================================================================
+                          YOU'RE ALL SET!
+================================================================================
+
+After running SETUP_AUTO_START.bat once, you never need to do anything.
+
+Just open Android Studio and run the app. Everything else is automatic!
+
+The app will work:
+✅ At home
+✅ While traveling  
+✅ Without internet
+✅ With local data only
+✅ No configuration ever needed
+
+================================================================================
+

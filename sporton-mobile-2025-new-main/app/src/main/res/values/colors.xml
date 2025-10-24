@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="light_gray">#c2c7cc</color>
+    <color name="dark_gray">#3d454c</color>
+    <color name="dark_gray_pressed">#373e44</color>
+    <color name="darker_gray">#1f2226</color>
+    <color name="green">#006400</color>
+    <color name="theme_color">@android:color/holo_green_light</color>
+
+
+    <!-- For Material Design-->
+    <color name="colorPrimary">#29292c</color>
+    <color name="colorPrimaryDark">#3e4144</color>
+    <color name="textColorPrimary">#FFFFFF</color>
+    <color name="colorAccent">#75bd29</color>
+
+    <!-- App-->
+    <color name="appcolor">#75bd29</color>
+    <color name="app_background">#E5E5E5</color>
+    <color name="text_color_toolbar">#D5D5D5</color>
+
+
+    <color name="calendar_highlighted_day_bg">#ccffcc</color>
+    <color name="calendar_selected_range_bg">#ff96caff</color>
+    <color name="calendar_active_month_bg">#E6E6E6</color>
+    <color name="calendar_bg">#ffffffff</color>
+    <color name="calendar_divider">@android:color/darker_gray</color>
+    <color name="calendar_inactive_month_bg">#ffffff</color>
+    <color name="calendar_selected_day_bg">@color/appcolor</color>
+    <color name="calendar_text_inactive">@android:color/white</color>
+    <color name="calendar_text_active">@color/appcolor</color>
+    <color name="calendar_text_selected">#ffffff</color>
+    <color name="calendar_text_unselectable">@android:color/black</color>
+
+
+    <color name="blue">@color/appcolor</color>
+    <color name="darker_blue">@color/appcolor</color>
+    <color name="done_text_color_normal">@color/appcolor</color>
+    <color name="done_text_color_disabled">@color/appcolor</color>
+
+
+    <color name="circle_background">#fff2f2f2</color>
+    <color name="line_background">#ffcccccc</color>
+    <color name="date_picker_text_normal">#ff999999</color>
+    <color name="calendar_header">@color/appcolor</color>
+    <color name="date_picker_view_animator">#fff2f2f2</color>
+    <color name="numbers_text_color">#8c8c8c</color>
+    <color name="transparent_black">@color/appcolor</color>
+    <color name="cancel_button_color">#D32F2F</color>
+    <!-- testing of floating button-->
+    <color name="ripple">#4CAF50</color>
+    <color name="accent_pressed">#388E3C</color>
+
+
+    <color name="transparent">#00000000</color>
+</resources>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Edit Profile API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+
+        .success {
+            border-left-color: #28a745;
+            background-color: #d4edda;
+        }
+
+        .error {
+            border-left-color: #dc3545;
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 Edit Profile Test</h1>
+        <p style="text-align: center; color: #666;">Test the edit profile API with image upload</p>
+
+        <form id="editProfileForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="user_id">👤 User ID</label>
+                <input type="text" id="user_id" name="user_id" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user_name">📝 Name</label>
+                <input type="text" id="user_name" name="user_name" value="Updated Test User" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user_dob">📅 Date of Birth</label>
+                <input type="date" id="user_dob" name="user_dob" value="1990-01-01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user_about">📖 About Me</label>
+                <textarea id="user_about" name="user_about"
+                    placeholder="Tell us about yourself...">Updated about me section</textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="user_location">📍 City/Location</label>
+                <input type="text" id="user_location" name="user_location" value="Updated City" required>
+            </div>
+
+            <div class="form-group">
+                <label for="user_sex">👥 Gender</label>
+                <select id="user_sex" name="user_sex">
+                    <option value="1">Male</option>
+                    <option value="0">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="image">🖼️ Profile Image (Optional)</label>
+                <input type="file" id="image" name="image" accept="image/*">
+            </div>
+
+            <button type="submit">💾 Update Profile</button>
+        </form>
+
+        <div id="response" class="response" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const responseBox = document.getElementById('response');
+            responseBox.style.display = 'block';
+            responseBox.innerHTML = '<div style="color: #ff9800;">⏳ Updating profile...</div>';
+
+            const formData = new FormData();
+            formData.append('user_id', document.getElementById('user_id').value);
+            formData.append('user_name', document.getElementById('user_name').value);
+            formData.append('user_dob', document.getElementById('user_dob').value);
+            formData.append('user_about', document.getElementById('user_about').value);
+            formData.append('user_location', document.getElementById('user_location').value);
+            formData.append('user_sex', document.getElementById('user_sex').value);
+
+            const imageFile = document.getElementById('image').files[0];
+            if (imageFile) {
+                formData.append('image', imageFile);
+            }
+
+            try {
+                // Test with our test script first
+                const response = await fetch('test_edit_profile_upload.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                responseBox.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+
+                if (data.status === 'success') {
+                    responseBox.className = 'response success';
+                    responseBox.innerHTML += '<div style="color: #28a745; font-weight: bold; margin-top: 15px;">✅ PROFILE UPDATE SUCCESSFUL!</div>';
+                } else {
+                    responseBox.className = 'response error';
+                    responseBox.innerHTML += `<div style="color: #dc3545; font-weight: bold; margin-top: 15px;">❌ ERROR: ${data.message}</div>`;
+                }
+
+            } catch (error) {
+                responseBox.className = 'response error';
+                responseBox.innerHTML = `<div style="color: #dc3545;">❌ Error: ${error.message}</div>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

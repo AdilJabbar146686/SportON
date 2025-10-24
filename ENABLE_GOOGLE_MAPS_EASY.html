@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Enable Google Maps - Easy Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #3F912F;
+            text-align: center;
+        }
+
+        .step {
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #3F912F;
+            border-radius: 5px;
+        }
+
+        .step h2 {
+            color: #3F912F;
+            margin-top: 0;
+        }
+
+        .button {
+            display: inline-block;
+            background: #3F912F;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .button:hover {
+            background: #2d6b21;
+        }
+
+        .info-box {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .code {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 20px;
+            color: #3F912F;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🗺️ Enable Google Maps API - Easy Guide</h1>
+
+        <div class="info-box">
+            <strong>📋 Your Info (copy these):</strong><br>
+            <div class="code">
+                API Key: AIzaSyBFaSKWZhKTOC7vZF6m5eUVkKr_lxN29nI<br>
+                Package: com.dev.sporton<br>
+                SHA-1: 3F:34:31:99:CE:A5:80:D4:A8:26:36:7D:81:B6:31:DC:56:EF:C4:AB
+            </div>
+        </div>
+
+        <div class="warning-box">
+            ⏱️ <strong>Time needed:</strong> 5-10 minutes<br>
+            💰 <strong>Cost:</strong> FREE (28,500 map loads/month free)
+        </div>
+
+        <div class="step">
+            <h2>Step 1: Sign in to Google Cloud</h2>
+            <p>Click this button to go to Google Cloud Console:</p>
+            <a href="https://console.cloud.google.com/" target="_blank" class="button">
+                🔗 Open Google Cloud Console
+            </a>
+            <p>✅ Sign in with your Google account</p>
+        </div>
+
+        <div class="step">
+            <h2>Step 2: Create or Select Project</h2>
+            <p>At the top of the page, you'll see a project dropdown.</p>
+            <p><strong>Option A:</strong> If you have a project, select it.</p>
+            <p><strong>Option B:</strong> Create new project:</p>
+            <ol>
+                <li>Click "NEW PROJECT"</li>
+                <li>Name it: <strong>SportonApp</strong></li>
+                <li>Click CREATE</li>
+                <li>Wait 10 seconds</li>
+                <li>Select it from dropdown</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>Step 3: Enable Maps SDK for Android</h2>
+            <p>Click this button to enable the API directly:</p>
+            <a href="https://console.cloud.google.com/marketplace/product/google/maps-android-backend.googleapis.com"
+                target="_blank" class="button">
+                🔗 Enable Maps SDK for Android
+            </a>
+            <p>On the page that opens:</p>
+            <ol>
+                <li>Click the blue <strong>"ENABLE"</strong> button</li>
+                <li>Wait 10-20 seconds</li>
+                <li>You'll see "API enabled" ✅</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>Step 4: Go to API Credentials</h2>
+            <p>Click this button to go to credentials:</p>
+            <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="button">
+                🔗 Open API Credentials
+            </a>
+            <p><strong>Do you see an API key listed?</strong></p>
+            <p><strong>YES:</strong> Click on it to edit (go to Step 5)</p>
+            <p><strong>NO:</strong> Create one:</p>
+            <ol>
+                <li>Click "+ CREATE CREDENTIALS" (top of page)</li>
+                <li>Select "API key"</li>
+                <li>Copy the key that appears</li>
+                <li>Click "RESTRICT KEY"</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>Step 5: Configure API Key (IMPORTANT!)</h2>
+            <p>You should now be on the "Edit API key" page.</p>
+
+            <h3>A. Application Restrictions:</h3>
+            <ol>
+                <li>Find section: <strong>"Application restrictions"</strong></li>
+                <li>Select: <strong>Android apps</strong> (radio button)</li>
+                <li>Click: <strong>"+ ADD AN ITEM"</strong></li>
+                <li>Enter Package name:
+                    <div class="code">com.dev.sporton</div>
+                </li>
+                <li>Enter SHA-1 fingerprint:
+                    <div class="code">3F:34:31:99:CE:A5:80:D4:A8:26:36:7D:81:B6:31:DC:56:EF:C4:AB</div>
+                </li>
+                <li>Click <strong>"DONE"</strong></li>
+            </ol>
+
+            <h3>B. API Restrictions:</h3>
+            <ol>
+                <li>Find section: <strong>"API restrictions"</strong></li>
+                <li>Select: <strong>Restrict key</strong> (radio button)</li>
+                <li>In the dropdown, check ONLY:
+                    <ul>
+                        <li>✅ Maps SDK for Android</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>C. Save:</h3>
+            <ol>
+                <li>Scroll to bottom</li>
+                <li>Click blue <strong>"SAVE"</strong> button</li>
+                <li>Wait for "Key saved" message</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>Step 6: Wait & Test</h2>
+            <p>⏱️ Wait 2-5 minutes for changes to take effect</p>
+            <p>Then:</p>
+            <ol>
+                <li>Close your app completely</li>
+                <li>Rebuild in Android Studio</li>
+                <li>Run the app</li>
+                <li>Go to Create Event</li>
+                <li>Tap map icon</li>
+                <li>✅ Map should now display!</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h2>✅ Checklist</h2>
+            <ul class="checklist">
+                <li>Signed into Google Cloud Console</li>
+                <li>Created/selected project</li>
+                <li>Enabled "Maps SDK for Android"</li>
+                <li>Found/created API key</li>
+                <li>Set Application restrictions: Android apps</li>
+                <li>Added package: com.dev.sporton</li>
+                <li>Added SHA-1: 3F:34:31...C4:AB</li>
+                <li>Set API restrictions: Maps SDK for Android</li>
+                <li>Clicked SAVE</li>
+                <li>Waited 2-5 minutes</li>
+                <li>Tested app - Map displays!</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <strong>💡 Tips:</strong>
+            <ul>
+                <li>Keep this page open while doing the steps</li>
+                <li>Click the green buttons to open links in new tabs</li>
+                <li>Copy-paste the package name and SHA-1 exactly</li>
+                <li>If stuck, tell me which step number</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <strong>🆘 Still not working?</strong><br>
+            <ol>
+                <li>Make sure you clicked SAVE</li>
+                <li>Wait full 5 minutes</li>
+                <li>Uninstall app completely</li>
+                <li>Rebuild and reinstall</li>
+                <li>If still fails, tell me the exact error message</li>
+            </ol>
+        </div>
+    </div>
+</body>
+
+</html>

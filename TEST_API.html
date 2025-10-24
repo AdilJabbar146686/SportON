@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SportON API Test - Android Ready</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #007bff;
+        }
+
+        .test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .status-online {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🏃 SportON API Test - Android Ready</h1>
+
+        <div class="info">
+            <h3>📱 Server Configuration</h3>
+            <p><strong>Backend URL:</strong> http://localhost:8000/mobile_api.php</p>
+            <p><strong>Android Emulator URL:</strong> http://10.0.2.2:8000/mobile_api.php</p>
+            <p><strong>Database:</strong> sporton</p>
+            <p><strong>Status:</strong> <span id="serverStatus">Testing...</span></p>
+        </div>
+
+        <div class="test">
+            <h3>Test 1: Connection Test</h3>
+            <p>Test if the backend server is running and accessible</p>
+            <button onclick="testConnection()">🔌 Test Connection</button>
+            <div id="connectionResult"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 2: Register New User</h3>
+            <p>Register a new user with your email</p>
+            <input type="email" id="regEmail" placeholder="Enter your email" value="">
+            <br>
+            <input type="password" id="regPassword" placeholder="Enter password" value="password123">
+            <br>
+            <button onclick="testRegistration()">📝 Register</button>
+            <div id="registrationResult"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 3: Login</h3>
+            <p>Login with registered email</p>
+            <input type="email" id="loginEmail" placeholder="Enter your email" value="">
+            <br>
+            <input type="password" id="loginPassword" placeholder="Enter password" value="password123">
+            <br>
+            <button onclick="testLogin()">🔐 Login</button>
+            <div id="loginResult"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 4: Get Events</h3>
+            <button onclick="testGetEvents()">📅 Get Events</button>
+            <div id="eventsResult"></div>
+        </div>
+
+        <div class="test">
+            <h3>Test 5: Get Sports Categories</h3>
+            <button onclick="testSportsCategories()">⚽ Get Sports Categories</button>
+            <div id="categoriesResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const baseUrl = 'http://localhost:8000/mobile_api.php';
+
+        function showResult(elementId, success, message, data = null) {
+            const element = document.getElementById(elementId);
+            element.className = 'test ' + (success ? 'success' : 'error');
+            element.innerHTML = '<strong>' + (success ? '✅ SUCCESS' : '❌ ERROR') + ':</strong> ' + message;
+            if (data) {
+                element.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            }
+        }
+
+        async function testConnection() {
+            try {
+                const response = await fetch(baseUrl + '?action=test_connection');
+                const data = await response.json();
+
+                if (response.ok && data.responseCode === 1) {
+                    showResult('connectionResult', true, 'Backend is online and ready!', data);
+                    document.getElementById('serverStatus').innerHTML = '<span class="status-online">ONLINE ✓</span>';
+                } else {
+                    showResult('connectionResult', false, 'Connection failed', data);
+                    document.getElementById('serverStatus').innerHTML = '<span style="color: red;">OFFLINE ✗</span>';
+                }
+            } catch (error) {
+                showResult('connectionResult', false, 'Cannot connect: ' + error.message);
+                document.getElementById('serverStatus').innerHTML = '<span style="color: red;">OFFLINE ✗</span>';
+            }
+        }
+
+        async function testRegistration() {
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!email) {
+                showResult('registrationResult', false, 'Please enter an email');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('user_email', email);
+                formData.append('user_password', password);
+                formData.append('user_name', email.split('@')[0]);
+
+                const response = await fetch(baseUrl + '?action=register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.responseCode === 1) {
+                    showResult('registrationResult', true, `✅ Registration successful! You can now login with ${email}`, data);
+                    // Auto-fill login fields
+                    document.getElementById('loginEmail').value = email;
+                    document.getElementById('loginPassword').value = password;
+                } else {
+                    showResult('registrationResult', false, data.message, data);
+                }
+            } catch (error) {
+                showResult('registrationResult', false, 'Registration error: ' + error.message);
+            }
+        }
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email) {
+                showResult('loginResult', false, 'Please enter an email');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('user_email', email);
+                formData.append('user_password', password);
+
+                const response = await fetch(baseUrl + '?action=login', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.responseCode === 1) {
+                    showResult('loginResult', true, '✅ Login successful! Welcome back!', data);
+                } else {
+                    showResult('loginResult', false, data.message, data);
+                }
+            } catch (error) {
+                showResult('loginResult', false, 'Login error: ' + error.message);
+            }
+        }
+
+        async function testGetEvents() {
+            try {
+                const formData = new FormData();
+                formData.append('user_id', '1');
+
+                const response = await fetch(baseUrl + '?action=get_events', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('eventsResult', data.responseCode === 1,
+                    data.message + ` (${data.events?.length || 0} events found)`, data);
+            } catch (error) {
+                showResult('eventsResult', false, 'Error: ' + error.message);
+            }
+        }
+
+        async function testSportsCategories() {
+            try {
+                const response = await fetch(baseUrl + '?action=get_sports_categories');
+                const data = await response.json();
+                showResult('categoriesResult', data.responseCode === 1,
+                    data.message + ` (${data.categories?.length || 0} categories found)`, data);
+            } catch (error) {
+                showResult('categoriesResult', false, 'Error: ' + error.message);
+            }
+        }
+
+        // Auto-test connection on page load
+        window.onload = function () {
+            testConnection();
+        };
+    </script>
+</body>
+
+</html>

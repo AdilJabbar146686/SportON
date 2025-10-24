@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RadioButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/radio_button"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:checked="false"
+    android:textColor="#E6E6E6"
+    android:minWidth="90dp"
+    android:textSize="12sp"
+    android:textStyle="bold"
+    android:drawableTop="@drawable/sports_background"
+    android:layout_margin="8dp"
+    android:button="@null">
+
+</RadioButton>

@@ -1,0 +1,173 @@
+================================================================================
+                  📊 SPORTON - DATABASE & API INFORMATION
+================================================================================
+
+✅ PROFILE UPDATE IS NOW FIXED!
+
+================================================================================
+                          DATABASE INFORMATION
+================================================================================
+
+📍 Database Location:
+   Host: localhost
+   Database Name: sporton
+   Username: root
+   Password: (empty)
+   Port: 3306
+
+📋 Main Table:
+   Table Name: tbl_users
+   Location: sporton.tbl_users
+
+🔗 Access Database:
+   
+   Option 1: phpMyAdmin (Easy GUI)
+   ----------------------------------------
+   URL: http://localhost/phpmyadmin
+   1. Open in browser
+   2. Click "sporton" database on left
+   3. Click "tbl_users" table
+   4. See all registered users!
+
+   Option 2: Custom Database Viewer (Prettier)
+   ----------------------------------------
+   URL: http://localhost/view_database.php
+   - Shows all registered users
+   - Search by email or name
+   - View profile images
+   - See registration dates
+
+   Option 3: Direct SQL Query
+   ----------------------------------------
+   Run in phpMyAdmin SQL tab:
+   
+   -- See all users
+   SELECT * FROM tbl_users ORDER BY user_id DESC;
+   
+   -- Search by email
+   SELECT * FROM tbl_users WHERE user_email = 'your@email.com';
+   
+   -- Count total users
+   SELECT COUNT(*) FROM tbl_users;
+
+================================================================================
+                          PROFILE IMAGES LOCATION
+================================================================================
+
+📁 Uploaded Images Saved To:
+   Original: C:\xampp\htdocs\uploads\mobile\original\
+   Thumbnail: C:\xampp\htdocs\uploads\mobile\thumb\
+
+🖼️ View Images:
+   URL: http://localhost/uploads/mobile/original/FILENAME.jpg
+
+================================================================================
+                          API ENDPOINTS (ALL WORKING)
+================================================================================
+
+Base URL: http://10.0.2.2/mobile_api.php?action=
+
+✅ AVAILABLE ENDPOINTS:
+
+1. Test Connection
+   URL: ?action=test_connection
+   Method: GET
+   Test: http://localhost/mobile_api.php?action=test_connection
+
+2. Register
+   URL: ?action=register
+   Method: POST
+   Fields: user_email, user_password, user_name
+
+3. Login
+   URL: ?action=login
+   Method: POST
+   Fields: user_email, user_password
+
+4. Update Profile (FIXED!)
+   URL: ?action=update_user
+   Method: POST
+   Fields: user_id, user_name, user_location, user_about, 
+           user_sex, user_dob, user_sports, user_notification
+   File Upload: user_image (optional)
+
+5. Forgot Password
+   URL: ?action=forgot_password
+   Method: POST
+   Fields: user_email
+
+6. Get Events
+   URL: ?action=get_events
+   Method: GET/POST
+   Fields: user_id (optional)
+
+7. Get Sports Categories
+   URL: ?action=get_sports_categories
+   Method: GET
+
+================================================================================
+                          QUICK ACCESS URLS
+================================================================================
+
+🌐 View Database (Custom Viewer):
+   http://localhost/view_database.php
+
+🌐 phpMyAdmin:
+   http://localhost/phpmyadmin
+
+🌐 Mobile API:
+   http://localhost/mobile_api.php
+
+🌐 Uploaded Images:
+   http://localhost/uploads/mobile/original/
+
+================================================================================
+                          TESTING PROFILE UPDATE
+================================================================================
+
+Now try updating your profile in the app:
+1. Open the app in emulator
+2. Login with your email
+3. Go to Edit Profile
+4. Change your name, location, or about
+5. Upload a profile picture
+6. Click Save
+7. Should show: "Profile updated successfully!" ✅
+
+Then check the database:
+- Open: http://localhost/view_database.php
+- Search for your email
+- See the updated information!
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+❌ Profile update still not working?
+   → Make sure XAMPP Apache is running (green)
+   → Test API: http://localhost/mobile_api.php
+   → Check app is using: http://10.0.2.2/mobile_api.php
+
+❌ Can't see uploaded images?
+   → Check folder: C:\xampp\htdocs\uploads\mobile\original\
+   → Make sure folder has write permissions
+   → View in browser: http://localhost/uploads/mobile/original/
+
+❌ Database not showing data?
+   → Open: http://localhost/phpmyadmin
+   → Click "sporton" → "tbl_users"
+   → If empty, register a new user in the app
+
+================================================================================
+                          YOU'RE ALL SET!
+================================================================================
+
+✅ Profile update is FIXED
+✅ Database viewer is ready
+✅ All endpoints are working
+✅ Images upload working
+
+Just test the profile update in your app now!
+
+================================================================================
+

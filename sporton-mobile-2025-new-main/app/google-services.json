@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "818550237293",
+    "project_id": "sportonapp-aca12",
+    "storage_bucket": "sportonapp-aca12.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:818550237293:android:d69be15b75580ecea07764",
+        "android_client_info": {
+          "package_name": "com.dev.sporton"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "818550237293-11muq5p3par07um02ouu5art7d0glm77.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.dev.sporton",
+            "certificate_hash": "a250c3f0a091a40e6d5bc4266802fed18b2506cb"
+          }
+        },
+        {
+          "client_id": "818550237293-g7vlarso5vc82q5dsjac30kq9umvn5nt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYl3dLHCDrZybdfaBDEewQsdUCvDGyKwg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "818550237293-g7vlarso5vc82q5dsjac30kq9umvn5nt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

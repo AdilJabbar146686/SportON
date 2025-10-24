@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/share_on_fb" android:title="Facebook" android:icon="@mipmap/cir"/>
+    <item android:id="@+id/share_on_email" android:title="Email" android:icon="@mipmap/cir"/>
+    <item android:id="@+id/share_on_twitter" android:title="Twitter" android:icon="@mipmap/cir"/>
+    <item android:id="@+id/share_with_friends" android:title="Friends" android:icon="@mipmap/cir"/>
+    <group android:id="@+id/helpgroup">
+        <item android:id="@+id/cancel" android:title="@android:string/cancel" android:icon="@mipmap/cir"/>
+    </group>
+</menu>

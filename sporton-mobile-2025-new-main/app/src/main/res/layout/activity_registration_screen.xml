@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:weightSum="5"
+    tools:context="com.dev.activity.RegistrationScreen_Activity">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.8"
+        android:background="@mipmap/bg_signin_main"
+        android:contentDescription="@string/app_name" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3.2"
+        android:background="@mipmap/bg_bottom_signin">
+
+        <LinearLayout
+            android:id="@+id/setuser"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <com.joanzapata.iconify.widget.IconTextView
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:layout_gravity="start|center"
+                android:contentDescription="@string/app_name"
+                android:shadowColor="#22000000"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="1"
+                android:text="{md-account-box}"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/icon_text_size" />
+
+            <EditText
+                android:id="@+id/unique_user_name"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center"
+                android:layout_marginLeft="20dp"
+                android:layout_marginStart="20dp"
+                android:hint="@string/username"
+                android:inputType="text"
+                android:textColor="@android:color/darker_gray"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/one"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@+id/setuser"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+            <com.joanzapata.iconify.widget.IconTextView
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:layout_gravity="start|center"
+                android:contentDescription="@string/app_name"
+                android:shadowColor="#22000000"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="1"
+                android:text="{md-mail}"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/icon_text_size" />
+
+            <EditText
+                android:id="@+id/ed_enter_email"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center"
+                android:layout_marginLeft="20dp"
+                android:layout_marginStart="20dp"
+                android:hint="@string/enter_email"
+                android:inputType="textEmailAddress"
+                android:textColor="@android:color/darker_gray"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/two"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@+id/one"
+            android:layout_marginEnd="10dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:layout_marginStart="10dp"
+            android:orientation="horizontal">
+
+            <com.joanzapata.iconify.widget.IconTextView
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:layout_gravity="start|center"
+                android:contentDescription="@string/app_name"
+                android:shadowColor="#22000000"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="1"
+                android:text="{md-lock-outline}"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/icon_text_size" />
+
+            <EditText
+                android:id="@+id/ed_password"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center"
+                android:layout_marginLeft="20dp"
+                android:layout_marginStart="20dp"
+                android:hint="@string/choose_password"
+                android:inputType="textWebPassword"
+                android:textColor="@android:color/darker_gray"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/three"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@+id/two"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+            <com.joanzapata.iconify.widget.IconTextView
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:layout_gravity="start|center"
+                android:contentDescription="@string/app_name"
+                android:shadowColor="#22000000"
+                android:shadowDx="3"
+                android:shadowDy="3"
+                android:shadowRadius="1"
+                android:text="{md-lock}"
+                android:textColor="@color/light_gray"
+                android:textSize="@dimen/icon_text_size" />
+
+            <EditText
+                android:id="@+id/ed_confirm_password"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center"
+                android:layout_marginLeft="20dp"
+                android:layout_marginStart="20dp"
+                android:hint="@string/confirm_password"
+                android:inputType="textWebPassword"
+                android:textColor="@android:color/darker_gray"
+                android:textColorHint="@android:color/darker_gray"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/four"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_below="@+id/three"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/check_tnc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="   " />
+
+            <TextView
+                android:id="@+id/tnc_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="      I  agree  to  the     "
+                android:textColor="@android:color/white"
+                android:textColorLink="#C36241"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/register_me"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@+id/four"
+            android:layout_margin="10dp"
+            android:text="SIGN UP"
+            android:textColor="@android:color/white"
+            android:textSize="18sp"
+            android:theme="@style/ColoredButton" />
+
+    </RelativeLayout>
+</LinearLayout>

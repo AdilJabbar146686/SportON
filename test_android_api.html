@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SportON API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        pre {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+
+        .result {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>SportON API Connection Test</h1>
+    <p>This page tests the connection between the Android app and the CodeIgniter backend.</p>
+
+    <div class="test-section info">
+        <h3>Server Configuration</h3>
+        <p><strong>Backend URL:</strong> <span id="backendUrl">http://localhost/sporton/public/</span></p>
+        <p><strong>Android App URL:</strong> http://10.0.2.2/sporton/public/ (for Android emulator)</p>
+        <p><strong>Database:</strong> sporton</p>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 1: Server Status</h3>
+        <button onclick="testServerStatus()">Test Server Connection</button>
+        <div id="serverResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 2: Login API</h3>
+        <button onclick="testLogin()">Test Login API</button>
+        <div id="loginResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 3: Registration API</h3>
+        <p>Test with your own email:</p>
+        <input type="email" id="testEmail" placeholder="Enter your email"
+            style="width: 300px; padding: 5px; margin: 5px;">
+        <br>
+        <button onclick="testRegistration()">Test Registration API</button>
+        <button onclick="testRegistrationWithCustomEmail()">Test with Custom Email</button>
+        <div id="registrationResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 4: Get Events API</h3>
+        <button onclick="testGetEvents()">Test Get Events API</button>
+        <div id="eventsResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Test 5: Sports Categories API</h3>
+        <button onclick="testSportsCategories()">Test Sports Categories API</button>
+        <div id="categoriesResult" class="result"></div>
+    </div>
+
+    <script>
+        const baseUrl = 'http://localhost/sporton/public/test_mobile_direct.php';
+
+        function showResult(elementId, success, message, data = null) {
+            const element = document.getElementById(elementId);
+            element.className = 'result ' + (success ? 'success' : 'error');
+            element.innerHTML = '<strong>' + (success ? '✓ SUCCESS' : '✗ ERROR') + ':</strong> ' + message;
+            if (data) {
+                element.innerHTML += '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            }
+        }
+
+        async function testServerStatus() {
+            try {
+                const response = await fetch('http://localhost/sporton/public/');
+                if (response.ok) {
+                    showResult('serverResult', true, 'Server is running and accessible');
+                } else {
+                    showResult('serverResult', false, 'Server returned status: ' + response.status);
+                }
+            } catch (error) {
+                showResult('serverResult', false, 'Cannot connect to server: ' + error.message);
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const formData = new FormData();
+                formData.append('user_email', 'user@user.com');
+                formData.append('user_password', 'user123');
+
+                const response = await fetch(baseUrl + 'login', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('loginResult', response.ok,
+                    response.ok ? 'Login API working' : 'Login API error', data);
+            } catch (error) {
+                showResult('loginResult', false, 'Login API error: ' + error.message);
+            }
+        }
+
+        async function testRegistration() {
+            try {
+                const formData = new FormData();
+                formData.append('user_email', 'test@test.com');
+                formData.append('user_name', 'Test User');
+                formData.append('user_password', 'test123');
+                formData.append('user_login_name', 'testuser');
+
+                const response = await fetch(baseUrl + 'register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('registrationResult', response.ok,
+                    response.ok ? 'Registration API working' : 'Registration API error', data);
+            } catch (error) {
+                showResult('registrationResult', false, 'Registration API error: ' + error.message);
+            }
+        }
+
+        async function testRegistrationWithCustomEmail() {
+            const email = document.getElementById('testEmail').value;
+            if (!email) {
+                showResult('registrationResult', false, 'Please enter an email address');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('user_email', email);
+                formData.append('user_name', email.split('@')[0]);
+                formData.append('user_password', 'password123');
+                formData.append('user_login_name', email.split('@')[0]);
+
+                const response = await fetch(baseUrl + 'register', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('registrationResult', response.ok,
+                    response.ok ? `Registration successful! You can now login with ${email}` : 'Registration failed', data);
+            } catch (error) {
+                showResult('registrationResult', false, 'Registration API error: ' + error.message);
+            }
+        }
+
+        async function testGetEvents() {
+            try {
+                const formData = new FormData();
+                formData.append('user_id', '1');
+                formData.append('event_type', '1');
+                formData.append('request_time', new Date().toISOString());
+
+                const response = await fetch(baseUrl + 'get_events', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('eventsResult', response.ok,
+                    response.ok ? 'Get Events API working' : 'Get Events API error', data);
+            } catch (error) {
+                showResult('eventsResult', false, 'Get Events API error: ' + error.message);
+            }
+        }
+
+        async function testSportsCategories() {
+            try {
+                const formData = new FormData();
+                formData.append('user_id', '1');
+
+                const response = await fetch(baseUrl + 'sports_categories', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                showResult('categoriesResult', response.ok,
+                    response.ok ? 'Sports Categories API working' : 'Sports Categories API error', data);
+            } catch (error) {
+                showResult('categoriesResult', false, 'Sports Categories API error: ' + error.message);
+            }
+        }
+
+        // Auto-test server status on page load
+        window.onload = function () {
+            testServerStatus();
+        };
+    </script>
+</body>
+
+</html>
